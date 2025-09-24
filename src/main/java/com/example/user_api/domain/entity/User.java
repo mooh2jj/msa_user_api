@@ -1,5 +1,6 @@
 package com.example.user_api.domain.entity;
 
+import com.example.user_api.dto.UserSignUpRequest;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -20,4 +21,13 @@ public class User extends BaseTimeEntity {
     String email;
 
     String password;
+
+    // 회원가입 DTO -> Entity
+    public static User ofSignUp(UserSignUpRequest request) {
+        return User.builder()
+                .name(request.getName())
+                .email(request.getEmail())
+                .password(request.getPassword())
+                .build();
+    }
 }

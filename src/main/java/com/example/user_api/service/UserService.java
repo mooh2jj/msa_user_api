@@ -2,6 +2,7 @@ package com.example.user_api.service;
 
 import com.example.user_api.domain.entity.User;
 import com.example.user_api.dto.UserResponse;
+import com.example.user_api.dto.UserSignUpRequest;
 import com.example.user_api.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -35,6 +36,13 @@ public class UserService {
 
     }
 
+    public void signUp(UserSignUpRequest request) {
+        log.info("signUp: {}", request);
+
+        userRepository.save(User.ofSignUp(request));
+
+    }
+
 
     public void initData() {
         log.info("Initializing user data...");
@@ -47,6 +55,7 @@ public class UserService {
             userRepository.save(user);
         });
     }
+
 
 
 }

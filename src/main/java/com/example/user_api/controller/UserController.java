@@ -1,13 +1,11 @@
 package com.example.user_api.controller;
 
 import com.example.user_api.dto.UserResponse;
+import com.example.user_api.dto.UserSignUpRequest;
 import com.example.user_api.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -30,5 +28,14 @@ public class UserController {
     public ResponseEntity<UserResponse> getUser(@PathVariable Long userId) {
         UserResponse response = userService.getUserById(userId);
         return ResponseEntity.ok(response);
+    }
+
+    // 회원가입
+    @PostMapping("/sign-up")
+    public ResponseEntity<?> signUp(@RequestBody UserSignUpRequest request) {
+
+        userService.signUp(request);
+
+        return ResponseEntity.ok("회원가입 되었습니다!");
     }
 }
