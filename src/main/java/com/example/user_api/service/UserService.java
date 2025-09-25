@@ -1,5 +1,6 @@
 package com.example.user_api.service;
 
+import com.example.user_api.client.PointClient;
 import com.example.user_api.domain.entity.User;
 import com.example.user_api.dto.UserResponse;
 import com.example.user_api.dto.UserSignUpRequest;
@@ -20,6 +21,9 @@ public class UserService {
 
     private final UserRepository userRepository;
 
+    private final PointClient pointClient;
+
+
     @Transactional(readOnly = true)
     public List<UserResponse> getUsers() {
         return userRepository.findAll().stream()
@@ -39,8 +43,9 @@ public class UserService {
     public void signUp(UserSignUpRequest request) {
         log.info("signUp: {}", request);
 
-        userRepository.save(User.ofSignUp(request));
-
+        User savedUser = userRepository.save(User.ofSignUp(request));
+        // 회원가입하면 포인트 1000점 적립
+        pointClient.addPoint(savedUser.getId(), 1000);
     }
 
 

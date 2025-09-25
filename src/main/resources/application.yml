@@ -26,6 +26,10 @@ spring:
         use_sql_comments: true # ?? JPQL SQL ?? ??
 
 
+client:
+  point-service:
+   url: http://localhost:8082
+
 logging:
   level:
     #    org.springframework.security.web: trace
